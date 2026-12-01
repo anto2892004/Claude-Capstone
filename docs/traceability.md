@@ -1,8 +1,8 @@
 # Traceability Matrix — Calculate Total Bill
 
-Based on: docs/requirements.md v1, docs/architecture.md v1   Version: 1   Status: Draft
+Based on: docs/requirements.md v2, docs/architecture.md v2   Version: 3   Status: Draft
 
-Rebuilt from the current artifacts by docs-sync. Present artifacts: `docs/requirements.md`, `docs/architecture.md` (component column taken from its section 12). Not yet present: `docs/impl-plan.md`, code, tests. A cell reads `Not Found` when the linked artifact does not exist yet.
+Rebuilt from the current artifacts by docs-sync. Present artifacts: `docs/requirements.md` (v2), `docs/architecture.md` (component column copied from its section 12, the single source of coverage in v2), `docs/design-review.md` (gate G3 decisions AD-5 to AD-8 recorded). Not yet present: `docs/impl-plan.md`, `docs/manual-verification.md` (completed by the human reviewer later), code, tests. A cell reads `Not Found` when the linked artifact does not exist yet.
 
 ## 1. Functional requirements
 
@@ -18,9 +18,9 @@ Rebuilt from the current artifacts by docs-sync. Present artifacts: `docs/requir
 | FR-8 | `input-validator.js`, `billing-constants.js` (`MAX_PRICE_CENTS`, MSG-4) | Not Found | Not Found | Not Found | Designed; no plan, code or test yet |
 | FR-9 | `input-validator.js`, `billing-constants.js` (MSG-5) | Not Found | Not Found | Not Found | Designed; no plan, code or test yet |
 | FR-10 | `input-validator.js`, `billing-constants.js` (`MAX_QUANTITY`, MSG-6) | Not Found | Not Found | Not Found | Designed; no plan, code or test yet |
-| FR-11 | `bill-calculator.js` (BigInt cents multiplication), `input-validator.js` (text to cents), `money-formatter.js` | Not Found | Not Found | Not Found | Designed; no plan, code or test yet |
+| FR-11 | `bill-calculator.js` (BigInt cents multiplication), `input-validator.js` (text to cents), `money-formatter.js`, `billing-constants.js` (`CENTS_PER_UNIT`) | Not Found | Not Found | Not Found | Designed; no plan, code or test yet |
 | FR-12 | `bill-form-controller.js` (synchronous render of the total) | Not Found | Not Found | Not Found | Designed; no plan, code or test yet |
-| FR-13 | `bill-calculator.js` (validate both fields), `bill-form-controller.js` (message next to each field), `index.html` (message elements beside fields) | Not Found | Not Found | Not Found | Designed; no plan, code or test yet |
+| FR-13 | `bill-calculator.js` (validate both fields), `bill-form-controller.js` (message next to each field), `billing-constants.js` (MSG-1 to MSG-6 texts), `index.html` (message elements beside fields) | Not Found | Not Found | Not Found | Designed; no plan, code or test yet |
 | FR-14 | `bill-calculator.js` (no total on failure), `bill-form-controller.js` (clears earlier total) | Not Found | Not Found | Not Found | Designed; no plan, code or test yet |
 | FR-15 | `bill-form-controller.js` (clear before evaluate) | Not Found | Not Found | Not Found | Designed; no plan, code or test yet |
 | FR-16 | `bill-form-controller.js` (recompute from current values on each click, replace total) | Not Found | Not Found | Not Found | Designed; no plan, code or test yet |
@@ -34,11 +34,11 @@ Rebuilt from the current artifacts by docs-sync. Present artifacts: `docs/requir
 | NFR-2 | `bill-form-controller.js` (single synchronous handler), `bill-calculator.js` (two `BigInt` operations); verified manually (architecture section 9.2) | Not Found | Not Found | Not Found | Designed; no plan, code or test yet |
 | NFR-3 | `billing-constants.js` (message wording and length), `index.html` and `bill-form-controller.js` (`aria-describedby`, `aria-invalid`, `aria-live`) | Not Found | Not Found | Not Found | Designed; no plan, code or test yet |
 | NFR-4 | `index.html` (viewport meta), `src/styles.css`; verified manually (architecture section 9.2) | Not Found | Not Found | Not Found | Designed; no plan, code or test yet |
-| NFR-5 | `money-formatter.js`, `index.html` ("Total" label) | Not Found | Not Found | Not Found | Designed; no plan, code or test yet |
-| NFR-6 | `input-validator.js` and `bill-calculator.js` (total functions), `bill-form-controller.js` (stateless handler), `app.js` (fail-fast startup) | Not Found | Not Found | Not Found | Designed; no plan, code or test yet |
-| NFR-7 | `bill-form-controller.js` (`textContent` of fixed texts only), `index.html` (CSP, no inline script), `tests/static-guards.test.js` | Not Found | Not Found | Not Found | Designed; no plan, code or test yet |
-| NFR-8 | all `src/` modules (no network or storage APIs), `index.html` (CSP `connect-src 'none'`), `scripts/dev-server.js` (localhost only), `tests/static-guards.test.js`; verified manually (architecture section 9.2) | Not Found | Not Found | Not Found | Designed; no plan, code or test yet |
-| NFR-9 | `main.js` and ES modules with `BigInt` (feature set within target browsers), `scripts/dev-server.js` (serving for manual runs); verified manually (architecture section 9.2) | Not Found | Not Found | Not Found | Designed; no plan, code or test yet |
+| NFR-5 | `money-formatter.js`, `bill-calculator.js` (formats the total), `index.html` ("Total" label) | Not Found | Not Found | Not Found | Designed; no plan, code or test yet |
+| NFR-6 | `input-validator.js` and `bill-calculator.js` (total functions), `bill-form-controller.js` (stateless handler), `app.js` (fail-fast startup), `main.js` (starts the page) | Not Found | Not Found | Not Found | Designed; no plan, code or test yet |
+| NFR-7 | `input-validator.js` (allow-list grammar), `bill-form-controller.js` (`textContent` of fixed texts only), `index.html` (CSP, no inline script, no `style=`), `tests/static-guards.test.js` | Not Found | Not Found | Not Found | Designed; no plan, code or test yet |
+| NFR-8 | all `src/` modules (no network or storage APIs), `index.html` (CSP `connect-src 'none'`), `tests/static-guards.test.js`; verified manually (architecture section 9.2) | Not Found | Not Found | Not Found | Designed; no plan, code or test yet |
+| NFR-9 | `main.js` and ES modules with `BigInt` (feature set within target browsers); `scripts/dev-server.js` is a developer convenience that only makes manual runs possible, and no requirement depends on it; verified manually (architecture section 9.2) against the minimum browser matrix (one Chromium browser, Firefox, Safari if available, plus 320/768/1280 px emulation), served over http(s), `file://` unsupported (requirements v2 NFR-9, A-7; DR-3 resolved by the human at G3, AD-5 to AD-7) | Not Found | Not Found | Not Found | Designed; no plan, code or test yet; manual record `docs/manual-verification.md` Not Found (human to complete) |
 | NFR-10 | `tests/` suite (offline, deterministic, zero dependencies), DOM-free modules | Not Found | Not Found | Not Found | Designed; no plan, code or test yet |
 
 ## 3. Story scenarios

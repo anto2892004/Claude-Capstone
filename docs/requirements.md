@@ -1,6 +1,8 @@
 # Requirements — Calculate Total Bill
 
-Source: user-story/user-story.txt   Version: 1   Status: Approved
+Source: user-story/user-story.txt   Version: 2   Status: Approved
+
+Revision note (v2): at gate G3 the human approved design review items DR-3 (and DR-1/DR-4). NFR-9, A-7, OI-6 and section 7 now state that the page is served over http(s) (`file://` is not supported) and replace the six-family browser list with a minimum browser matrix; the section 9 clarification log records the answers. No FR, MSG, limit or other NFR changed.
 
 ## 1. User Story
 
@@ -211,7 +213,7 @@ Every story scenario has a test ID later in the pipeline; S-4 produces two test 
 | NFR-6 | Reliability (SNFR-6) | Invalid input shall never crash the page or disable it. | 0 uncaught exceptions (browser console errors) for every invalid input listed in FR-5 to FR-10 and FR-17; after each invalid submission a valid submission still produces the correct total. |
 | NFR-7 | Security | User-entered text shall never be interpreted as markup or code. | Entering `<img src=x onerror=alert(1)>` or `<script>alert(1)</script>` in either field shows MSG-3 or MSG-5 as plain text; 0 elements are created from the input and 0 scripts execute; the page uses 0 dynamic code evaluation and shows only the fixed MSG texts, not the entered text. |
 | NFR-8 | Security / Privacy | The page shall not send or store entered values. | 0 network requests are made by clicking Calculate Total; 0 cookies, local storage or session storage entries are written by the page. |
-| NFR-9 | Portability | The page shall work in current mainstream browsers with JavaScript enabled. | All acceptance scenarios (S-1 to S-6) pass in the latest 2 stable versions of Chrome, Edge, Firefox (desktop), Safari (desktop and iOS) and Chrome on Android (Assumption A-7). |
+| NFR-9 | Portability | The page shall work in the minimum browser matrix with JavaScript enabled, when served over http(s) by any static host or `npm start`. Opening `index.html` from disk (`file://`) is not supported. | All acceptance scenarios (S-1 to S-6) pass, served over http(s), in one Chromium browser (Chrome or Edge), Firefox, and Safari if available, with viewport checks at 320, 768 and 1280 CSS px by DevTools emulation (Assumption A-7). Other browsers, including real iOS and Android devices, are an accepted risk and not a pass/fail gate. NFR-2, NFR-3, NFR-4, NFR-8 and NFR-9 are verified manually by the human and recorded in `docs/manual-verification.md`. |
 | NFR-10 | Testability | Every FR shall be verifiable without a network connection or backend. | 100% of FR acceptance criteria can run offline with deterministic results, with no test depending on time or random values. |
 
 Not relevant, with reason:
@@ -248,7 +250,7 @@ Owner to confirm for all: product owner (story author).
 | A-4 | Accepted text uses plain digits and an optional period decimal point only. Scientific notation, comma separators, a leading `+`, and forms such as `.5`, `5.` and `2.0` are rejected. | Story is silent on number syntax; strict syntax keeps validation unambiguous. |
 | A-5 | Leading zeros are accepted and read as decimal (`007` is 7; `007.50` is 7.50). | Story is silent; simplest behaviour. |
 | A-6 | After a failed validation, the previous total is removed (FR-14). Entered field values are kept. | Story says no total is calculated on failure but does not say what happens to an earlier total; showing a stale total next to an error would mislead. |
-| A-7 | Supported browsers are the latest 2 stable versions of Chrome, Edge, Firefox, Safari (desktop and iOS) and Chrome on Android. | Story says only "browser supports JavaScript". |
+| A-7 | The minimum browser matrix is one Chromium browser (Chrome or Edge), Firefox, and Safari if available, served over http(s), with viewport checks at 320, 768 and 1280 CSS px by DevTools emulation. Other browsers, including real iOS and Android devices, are an accepted risk and not a pass/fail gate. | Story says only "browser supports JavaScript"; the human approved a minimum matrix at G3 (DR-3). |
 | A-8 | "Mobile layout" means viewport widths from 320 CSS px upward. | Story gives no minimum width. |
 | A-9 | The total is shown with 2 decimal places, thousands separators and no currency symbol. | Story says "readable format" and "valid currency unit" without naming a currency. |
 | A-10 | Calculation happens only when the button is clicked. The Background wording "automatically calculate" is read together with SFR-4 and SFR-10 as "calculate immediately after the click". | The Background and SFR-4/SFR-10 can be read differently; FR-4 and S-1 to S-6 all use the button. |
@@ -260,6 +262,7 @@ Owner to confirm for all: product owner (story author).
 - Browser-only single page; no backend, no database, no network dependency (story section 7, items 2 and 5).
 - Single user; no authentication.
 - JavaScript must be enabled; behaviour with JavaScript disabled is not specified and not required.
+- The page must be served over http(s) (any static host or `npm start`); opening it from disk (`file://`) is not supported.
 - No secrets, tokens or credentials are used or needed. Output and documents contain no absolute local paths.
 - Everything in the story's out-of-scope list stays out (section 2).
 
@@ -272,7 +275,7 @@ Owner to confirm for all: product owner (story author).
 | OI-3 | Should pressing Enter inside a field also trigger Calculate Total? The story mentions only the button click. | Not required in this version. | Product owner |
 | OI-4 | Confirm the total display format: 2 decimals, thousands separator, no currency symbol. The story's S-1 says "300"; this document shows `300.00`. Is a currency symbol wanted, and which? | A-9 and NFR-5. | Product owner |
 | OI-5 | Confirm that a failed validation removes the earlier total (A-6) and that field values stay as typed. | A-6. | Product owner |
-| OI-6 | Confirm the supported browser list and the 320 px minimum width. | A-7, A-8. | Product owner |
+| OI-6 | Confirm the minimum browser matrix (one Chromium browser, Firefox, Safari if available; other browsers and real devices are an accepted risk) and the 320 px minimum width. | A-7, A-8. | Product owner |
 | OI-7 | Confirm that rejecting `2.0`, `1e3` and comma decimals is acceptable (A-4), as users with comma-decimal locales will see MSG-3. | A-4. | Product owner |
 
 No `TBD` entries remain; every open item has an applied default.
@@ -282,3 +285,6 @@ No `TBD` entries remain; every open item has an applied default.
 | # | Question | Answer | Answered by | Date |
 |---|----------|--------|-------------|------|
 | 1 | No questions were returned in attempt 1; all gaps were recorded as assumptions (section 6) and open items (section 8). | Not Found (no human answer yet) | Not Found | 2026-12-01 |
+| 2 | Is opening `index.html` from disk (`file://`) supported, or must the page be served over http(s)? (H-1, DR-3) | The page is served over http(s) by any static host or `npm start`. Opening from disk (`file://`) is not supported. | Human (G3) | 2026-12-01 |
+| 3 | Which browsers must pass the acceptance scenarios, replacing "latest 2 versions of six families"? (H-2, DR-3) | Minimum matrix: one Chromium browser (Chrome or Edge), Firefox, and Safari if available, with viewport checks at 320, 768 and 1280 CSS px by DevTools emulation. Other browsers, including real iOS and Android devices, are an accepted risk, not a pass/fail gate. NFR-2, NFR-3, NFR-4, NFR-8 and NFR-9 are verified manually by the human and recorded in `docs/manual-verification.md`. | Human (G3) | 2026-12-01 |
+| 4 | How are mobile layouts checked? (H-3, DR-3) | By DevTools device emulation plus any static host. Real-device checks are a known limitation. | Human (G3) | 2026-12-01 |

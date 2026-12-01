@@ -10,3 +10,13 @@
 | 2026-12-01T14:32:23Z | 2 Architecture | 1 | PASS | - | 13 sections present; FR-1..17 and NFR-1..10 all in section 12; every tech choice has >=2 options; 3 fenced blocks balanced (2 mermaid); no abs paths/secrets | - | SUCCEEDED |
 | 2026-12-01T14:32:23Z | docs-sync (stage 2) | 1 | IN_PROGRESS | - | delegated to docs-sync stage-scope 2 | - | RETRYING |
 | 2026-12-01T14:34:20Z | docs-sync (stage 2) | 1 | PASS | - | report in required format; 1 mechanical fix (traceability.md architecture column filled, 27 rows); 0 blocking; 3 semantic notes for architect | - | SUCCEEDED |
+| 2026-12-01T14:38:51Z | 3 Design review | 1 | IN_PROGRESS | - | delegated to design-reviewer (round 1) | - | RETRYING |
+| 2026-12-01T14:49:24Z | 3 Design review (round 1) | 1 | PASS | - | Round section, 13 findings with severity/evidence/recommendation, 8 lenses answered, Verdict present; reviewer changed only docs/design-review.md. Result: 0 Blocker, 2 High -> loop-back to architect (not a technical failure) | - | SUCCEEDED |
+| 2026-12-01T14:49:24Z | 3 Design review (architect revision, loop 1) | 1 | IN_PROGRESS | - | delegated to architect with DR-1..DR-13 | - | RETRYING |
+| 2026-12-01T15:11:25Z | 3 Design review (architect revision, loop 1) | 1 | PASS | - | architecture v2: 13 sections, fences balanced, FR-1..17/NFR-1..10 in s12, DR-1..13 all in revision history, requirements.md unchanged | - | SUCCEEDED |
+| 2026-12-01T15:11:25Z | 3 Design review (round 2) | 1 | IN_PROGRESS | - | delegated to design-reviewer re-review | - | RETRYING |
+| 2026-12-01T15:15:51Z | 3 Design review (round 2) | 1 | PASS | - | Round 2 appended, Round 1 preserved (13 findings), all DR-1..18 have status, 5 new findings (1 Medium, 4 Low), Verdict Approve with conditions; only design-review.md changed. Review-loop budget (2 rounds) used | - | SUCCEEDED |
+| 2026-12-01T15:15:51Z | docs-sync (stage 3) | 1 | IN_PROGRESS | - | delegated to docs-sync stage-scope 3 | - | RETRYING |
+| 2026-12-01T15:18:28Z | docs-sync (stage 3) | 1 | PASS | - | report in required format; 1 fix (traceability.md rebuilt from architecture v2, 27 rows); 3 semantic items for human; 1 formatting item in design-review.md reported | - | SUCCEEDED |
+| 2026-12-01T15:19:45Z | 3 post-G3 follow-ups (requirements-analyst, architect, design-reviewer) | 1 | IN_PROGRESS | - | applying approved G3 decisions H-1..H-4; delegated in parallel | - | RETRYING |
+| 2026-12-01T15:21:52Z | 3 post-G3 follow-ups | 1 | PASS | - | requirements v2 (only NFR-9, A-7, OI-6, s7, log changed; 17 FR/10 NFR intact); architecture status text only, DR-14 recorded; design-review AD-5..8 human-decided, pipes escaped | - | SUCCEEDED |

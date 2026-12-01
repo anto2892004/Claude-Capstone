@@ -1,15 +1,16 @@
 # SDLC State
 Story: Calculate Total Bill (user-story/user-story.txt)
 Slug: calculate-total-bill   Branch: feature/calculate-total-bill
-Current stage: 3 Design review   Status: IN_PROGRESS
+Current stage: 4 Planning   Status: IN_PROGRESS
 
 ## Stages
 | Stage | Status | Approved at | Commit |
 |-------|--------|-------------|--------|
 | 0 Preflight | APPROVED (G0) | 2026-12-01 | f26484f |
 | 1 Requirements | APPROVED (G1) | 2026-12-01 | 0891bbe |
-| 2 Architecture | APPROVED (G2) | 2026-12-01 | see git log |
-| 3 Design review | IN_PROGRESS | - | - |
+| 2 Architecture | APPROVED (G2) | 2026-12-01 | f4da3cd |
+| 3 Design review | APPROVED (G3) | 2026-12-01 | see git log |
+| 4 Planning | IN_PROGRESS | - | - |
 
 ## Retry counters
 | Stage unit | Attempts used (max 2) | Status | Last failure reason |
@@ -19,12 +20,19 @@ Current stage: 3 Design review   Status: IN_PROGRESS
 | docs-sync (stage 1) | 1 | SUCCEEDED | - |
 | 2 Architecture | 1 | SUCCEEDED | - |
 | docs-sync (stage 2) | 1 | SUCCEEDED | - |
-| 3 Design review | 0 | IN_PROGRESS | - |
+| 3 Design review (round 1) | 1 | SUCCEEDED | - |
+| 3 architect revision (loop 1) | 1 | SUCCEEDED | - |
+| 3 Design review (round 2) | 1 | SUCCEEDED | - |
+| docs-sync (stage 3) | 1 | SUCCEEDED | - |
+| 3 post-G3 follow-ups | 1 | SUCCEEDED | - |
+| docs-sync (post-G3) | 1 | SUCCEEDED | - |
+| 4 Planning | 0 | IN_PROGRESS | - |
 
 ## Decisions (human answers)
 - [0 Preflight] Run `git init`? -> Yes
 - [0 Preflight] Branch name -> feature/calculate-total-bill; one baseline commit of pipeline config on `main` (2785a7e)
 - [G0] Approve
+- [G3] Approve. Human accepted the applied defaults: H-1 file:// not supported, page served over http(s) (requirements NFR-9 and section 7 to be amended); H-2 human runs manual matrix and records it in docs/manual-verification.md, minimum matrix = one Chromium browser, Firefox, Safari if available, plus 320/768/1280 px emulation, other browsers accepted risk; H-3 mobile via DevTools emulation plus static host, real devices a known limitation; H-4 Node dev server accepted (AD-5..AD-8). DR-14 carried into the plan as a constraint on scripts/dev-server.js exports; DR-15..DR-18 passed to the planner as notes.
 - [G2] Approve. Docs-sync semantic notes (architecture line 156 "three static files"; section 4 vs 12 Covers mismatches; NFR-9 serving) are passed to design-reviewer rather than reopening Stage 2. Defaults accepted: Q-1 no file:// support (npm start / static host), Q-2 no Enter-key submit, Q-3 CSP ok, Q-4 manual verification record under docs/.
 - [G1] Approve (accepts assumptions A-1..A-12 and open-item defaults OI-1..OI-7 as written in docs/requirements.md)
 
@@ -34,5 +42,7 @@ Current stage: 3 Design review   Status: IN_PROGRESS
 
 ## Docs-sync log
 - [0 Preflight] not applicable (no artifacts yet)
+- [3 post-G3] 3 mechanical fixes (requirements/architecture/traceability version refs; NFR-9 row); stale wording corrected by owners. Remaining notes for planner: `npm start` named in requirements NFR-9 while architecture says no requirement depends on dev-server (confirm wording, any static host suffices); DR-17 (NFR-1 has a manual row in 9.2 but is not in the manual-record list); DR-14 constraint on dev-server exports; DR-15, DR-16, DR-18 test-helper notes.
+- [3 Design review] traceability.md rebuilt from architecture v2 (1 fix). 3 semantic items for human: DR-3 NFR-9 serving mode not in requirements; architecture 9.2 narrows NFR-9/A-7 browser list (H-2); manual NFR verification vs NFR-10 awareness. Formatting: unescaped `|` in `(js|css)` at design-review.md lines 26, 115, 121 (owner design-reviewer). DR-14..18 not yet applied to architecture.
 - [2 Architecture] 1 mechanical fix (traceability.md architecture column filled); 0 blocking. Semantic notes for architect: (a) architecture line 156 says "three static files" but section 10 lists more; (b) section 4 "Covers" vs section 12 differ for NFR-7/input-validator, NFR-6/main.js, FR-13/billing-constants; (c) NFR-9 does not state how the page is served while architecture says file:// is unsupported (Q-1).
 - [1 Requirements] in sync; 1 mechanical fix (docs/traceability.md created); 0 unresolved. Note: requirements.md line 3 uses `Source:` instead of `Based on` (label only, not changed).
