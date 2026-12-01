@@ -1,0 +1,138 @@
+# User Story: Calculate Total Bill
+
+## 1. User Story
+
+As a billing application user,
+
+I want to enter the item price and quantity,
+
+So that I can calculate the total bill amount easily.
+
+## 2. Background
+
+The billing application allows users to calculate the total cost of purchased items.
+
+Users need a simple interface where they can enter the price of an item and its quantity. The application should automatically calculate and display the total amount based on the entered values.
+
+## 3. Functional Requirements
+
+1. The application must provide an input field to enter the item price.
+2. The application must provide an input field to enter the item quantity.
+3. The application must provide a **Calculate Total** button.
+4. Users must be able to calculate the total amount by entering the price and quantity and clicking the Calculate Total button.
+5. The item price must not be empty.
+6. The item quantity must not be empty.
+7. The item price must accept only positive numeric values.
+8. The item quantity must accept only positive whole numbers.
+9. The application must calculate the total using the formula: Total Amount = Item Price × Quantity.
+10. The calculated total amount must be displayed immediately after clicking the Calculate Total button.
+11. The application must display an appropriate validation message for invalid inputs.
+
+## 4. Acceptance Criteria
+
+### Scenario 1: Successfully Calculate the Total Amount
+
+**Given** I am on the billing application page
+
+**When** I enter 100 in the item price field
+
+**And** I enter 3 in the quantity field
+
+**And** I click the Calculate Total button
+
+**Then** the application should calculate the total amount as 300
+
+**And** the total amount should be displayed.
+
+### Scenario 2: Prevent Calculation with Empty Price
+
+**Given** I am on the billing application page
+
+**When** I leave the item price field empty
+
+**And** I enter 3 in the quantity field
+
+**And** I click the Calculate Total button
+
+**Then** the application should not calculate the total amount
+
+**And** an appropriate validation message should be displayed.
+
+### Scenario 3: Prevent Calculation with Empty Quantity
+
+**Given** I am on the billing application page
+
+**When** I enter 100 in the item price field
+
+**And** I leave the quantity field empty
+
+**And** I click the Calculate Total button
+
+**Then** the application should not calculate the total amount
+
+**And** an appropriate validation message should be displayed.
+
+### Scenario 4: Prevent Negative Values
+
+**Given** I am on the billing application page
+
+**When** I enter a negative value in the item price or quantity field
+
+**And** I click the Calculate Total button
+
+**Then** the application should not calculate the total amount
+
+**And** an appropriate validation message should be displayed.
+
+### Scenario 5: Prevent Invalid Decimal Quantity
+
+**Given** I am on the billing application page
+
+**When** I enter 100 in the item price field
+
+**And** I enter 2.5 in the quantity field
+
+**And** I click the Calculate Total button
+
+**Then** the application should not calculate the total amount
+
+**And** an appropriate validation message should be displayed.
+
+### Scenario 6: Recalculate Total Amount
+
+**Given** I have successfully calculated a total amount
+
+**When** I change the item price or quantity
+
+**And** I click the Calculate Total button again
+
+**Then** the application should calculate the total using the updated values
+
+**And** the newly calculated amount should be displayed.
+
+## 5. Non-Functional Requirements
+
+1. The application should have a simple and user-friendly interface.
+2. Calculations should be performed without noticeable delay.
+3. Validation messages should be clear and understandable.
+4. The application should work on desktop and mobile layouts.
+5. The calculated amount should be displayed in a readable format.
+6. The application should handle invalid inputs without crashing.
+
+## 6. Out of Scope
+
+- Adding multiple items to a bill
+- Applying discounts or coupons
+- Calculating GST or other taxes
+- Generating PDF invoices
+- Saving billing history
+- User authentication
+- Server-side database integration
+
+## 7. Dependencies and Assumptions
+
+1. The application is a simple, single-user billing calculator.
+2. The browser supports JavaScript.
+3. Item price is entered in a valid currency unit.
+4. Quantity must be a positive whole number.
+5. No backend or external database is required.

@@ -1,0 +1,20 @@
+# Secrets and local config
+.env
+.env.*
+!.env.example
+.claude/settings.local.json
+
+# Dependencies and build output
+node_modules/
+coverage/
+
+# Pipeline runtime files (state.md and retry-log.md are tracked)
+.sdlc/logs/
+.sdlc/pending-doc-sync.txt
+.sdlc/archive/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
