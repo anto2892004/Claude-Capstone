@@ -1,7 +1,7 @@
 # SDLC State
 Story: Calculate Total Bill (user-story/user-story.txt)
 Slug: calculate-total-bill   Branch: feature/calculate-total-bill
-Current stage: 6 Code review   Status: IN_PROGRESS
+Current stage: 7 Verify   Status: IN_PROGRESS
 
 ## Stages
 | Stage | Status | Approved at | Commit |
@@ -11,7 +11,8 @@ Current stage: 6 Code review   Status: IN_PROGRESS
 | 2 Architecture | APPROVED (G2) | 2026-12-01 | f4da3cd |
 | 3 Design review | APPROVED (G3) | 2026-12-01 | 42c3914 |
 | 4 Planning | APPROVED (G4) | 2026-12-02 | 3535901 |
-| 5 Implementation P3 (T-31..T-35) | APPROVED (G5-P3) | 2026-12-02 | see git log |
+| 6 Code review | APPROVED (G6) | 2026-12-02 | see git log |
+| 5 Implementation P3 (T-31..T-35) | APPROVED (G5-P3) | 2026-12-02 | 92ba73d |
 | 5 Implementation P2 (T-23..T-30) | APPROVED (G5-P2) | 2026-12-02 | 36a5ef7 |
 | 5 Implementation P1 (T-08..T-22) | APPROVED (G5-P1) | 2026-12-02 | cfc32eb |
 | 5 Implementation P0 (T-01..T-07) | APPROVED (G5-P0) | 2026-12-02 | f7d1154 |
@@ -44,6 +45,9 @@ Current stage: 6 Code review   Status: IN_PROGRESS
 | docs-sync (stage 5, P2) | 1 | SUCCEEDED | - |
 | 5 P3 tasks T-31..T-35 | 1 | SUCCEEDED | - |
 | docs-sync (stage 5, P3 final-scope) | 1 | SUCCEEDED | - |
+| 6 Code review (round 1) | 1 | SUCCEEDED | - |
+| 6 Code review (bookkeeping correction) | 1 | SUCCEEDED | - |
+| docs-sync (stage 6) | 1 | SUCCEEDED | - |
 
 ## Decisions (human answers)
 - [0 Preflight] Run `git init`? -> Yes
@@ -60,6 +64,7 @@ Current stage: 6 Code review   Status: IN_PROGRESS
 
 ## Docs-sync log
 - [0 Preflight] not applicable (no artifacts yet)
+- [6 Code review] Verdict Approve with notes: 0 Blocker, 0 Major, 7 Minor (CR-1..CR-7), 4 Suggestion (CR-8..CR-11); no fix loop needed. traceability v11 has a code-review column. Orchestrator reproduced CR-1 (node scripts/dev-server without .js starts nothing, exit 0, silent; npm start unaffected). Untracked human files docs/Claude-documentation.docx and docs/~$aude-documentation.docx must NOT be staged or committed.
 - [5 P3] final-scope docs-sync: traceability v10, README (405, .gitignore). 4 doc-wording items still stand (carry to PR Known Limitations unless the human wants them fixed): plan T-24 lists node:path (code/architecture do not); architecture s4 dev-server row names one export, code has five incl. main; plan T-24..T-26 Covers include NFR-8 (architecture 12 removed it); plan T-09 uses 9899999900001n while architecture 9.1 lists 9999899900001n (both cases exist in tests). T-36 (human manual run) and T-37 (optional architect nit) stay Todo. Implementer left a dev-server running on port 18766; orchestrator stopped it.
 - [5 P2] traceability.md v9; no code drift. Doc-wording notes (not blocking, for owners/README): plan T-24 lists node:path but code/architecture do not use it; architecture section 4 dev-server row names one export, code has five incl. main; plan T-24..T-26 Covers include NFR-8 though architecture 12 removed it for the dev server; code also accepts --port=<n> and sends Allow: GET on 405 (document in README). Test gaps: main() exit code and 127.0.0.1 bind have no automated test (orchestrator verified live); FR-3 "enabled" not asserted; NFR-3 adjacency and NFR-1 "one result area" not asserted.
 - [5 P1] Implementer found an arithmetic error in the approved docs: max total for 999999.99 x 99999 is 99,998,999,000.01 (9,999,899,900,001 cents), not 98,999,999,000.01. Verified by orchestrator with BigInt. Corrected in requirements FR-11, architecture (6 places + revision row) and plan T-13 by their owners; no limits, FR/NFR text or design changed. Orchestrator's G1/G2 validation missed it (numbers were not recomputed). traceability.md v8; 0 unresolved.
