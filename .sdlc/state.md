@@ -1,7 +1,7 @@
 # SDLC State
 Story: Calculate Total Bill (user-story/user-story.txt)
 Slug: calculate-total-bill   Branch: feature/calculate-total-bill
-Current stage: 5 Implementation (group P2)   Status: IN_PROGRESS
+Current stage: 5 Implementation (group P3)   Status: IN_PROGRESS
 
 ## Stages
 | Stage | Status | Approved at | Commit |
@@ -11,7 +11,8 @@ Current stage: 5 Implementation (group P2)   Status: IN_PROGRESS
 | 2 Architecture | APPROVED (G2) | 2026-12-01 | f4da3cd |
 | 3 Design review | APPROVED (G3) | 2026-12-01 | 42c3914 |
 | 4 Planning | APPROVED (G4) | 2026-12-02 | 3535901 |
-| 5 Implementation P1 (T-08..T-22) | APPROVED (G5-P1) | 2026-12-02 | see git log |
+| 5 Implementation P2 (T-23..T-30) | APPROVED (G5-P2) | 2026-12-02 | see git log |
+| 5 Implementation P1 (T-08..T-22) | APPROVED (G5-P1) | 2026-12-02 | cfc32eb |
 | 5 Implementation P0 (T-01..T-07) | APPROVED (G5-P0) | 2026-12-02 | f7d1154 |
 
 ## Retry counters
@@ -38,6 +39,8 @@ Current stage: 5 Implementation (group P2)   Status: IN_PROGRESS
 | 5 doc correction (max total arithmetic) | 1 | SUCCEEDED | - |
 | 5 P1 remediation (formatter max case) | 1 | SUCCEEDED | - |
 | docs-sync (stage 5, P1, two runs) | 1 each | SUCCEEDED | - |
+| 5 P2 tasks T-23..T-30 | 1 | SUCCEEDED | - |
+| docs-sync (stage 5, P2) | 1 | SUCCEEDED | - |
 
 ## Decisions (human answers)
 - [0 Preflight] Run `git init`? -> Yes
@@ -54,6 +57,7 @@ Current stage: 5 Implementation (group P2)   Status: IN_PROGRESS
 
 ## Docs-sync log
 - [0 Preflight] not applicable (no artifacts yet)
+- [5 P2] traceability.md v9; no code drift. Doc-wording notes (not blocking, for owners/README): plan T-24 lists node:path but code/architecture do not use it; architecture section 4 dev-server row names one export, code has five incl. main; plan T-24..T-26 Covers include NFR-8 though architecture 12 removed it for the dev server; code also accepts --port=<n> and sends Allow: GET on 405 (document in README). Test gaps: main() exit code and 127.0.0.1 bind have no automated test (orchestrator verified live); FR-3 "enabled" not asserted; NFR-3 adjacency and NFR-1 "one result area" not asserted.
 - [5 P1] Implementer found an arithmetic error in the approved docs: max total for 999999.99 x 99999 is 99,998,999,000.01 (9,999,899,900,001 cents), not 98,999,999,000.01. Verified by orchestrator with BigInt. Corrected in requirements FR-11, architecture (6 places + revision row) and plan T-13 by their owners; no limits, FR/NFR text or design changed. Orchestrator's G1/G2 validation missed it (numbers were not recomputed). traceability.md v8; 0 unresolved.
 - [5 P0] traceability.md v6 (Code/Test cells for existing files only); 0 unresolved. Plan notes for owner: T-02 Blocked? column still says Yes though Done; T-05/T-07 Code file(s) column names a folder, not the file.
 - [4 Planning] traceability.md rebuilt twice (v5); plan section 7 corrected by planner for NFR-1/6/8/10 (verified 0 mismatches). 1 semantic item for human: NFR-1 manual record (DR-17): plan includes NFR-1 in docs/manual-verification.md while architecture 9.2/R-1/12 list only NFR-2,3,4,8,9.

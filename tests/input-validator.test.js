@@ -101,6 +101,106 @@ describe('message texts and derived limits (NFR-6, FR-5 to FR-10)', () => {
   });
 });
 
+describe('edge cases: zero padding, long input, whitespace, digits, types (DR-10)', () => {
+  const LONG = 100000;
+
+  test('fr10_quantity_with_24_leading_zeros_and_one_is_ok_1', () => {
+    assert.deepEqual(validateQuantity('0'.repeat(24) + '1'), { ok: true, value: 1n });
+  });
+
+  test('fr9_quantity_0000_gives_msg5', () => {
+    assert.deepEqual(validateQuantity('0000'), { ok: false, message: constants.INVALID_QUANTITY_MESSAGE });
+  });
+
+  test('fr7_price_000_00_gives_msg3', () => {
+    assert.deepEqual(validatePrice('000.00'), { ok: false, message: constants.INVALID_PRICE_MESSAGE });
+  });
+
+  test('nfr6_quantity_100000_zeros_then_one_is_ok_1', () => {
+    assert.deepEqual(validateQuantity('0'.repeat(LONG) + '1'), { ok: true, value: 1n });
+  });
+
+  test('nfr6_price_25_zeros_then_0_01_is_ok_1_cent', () => {
+    assert.deepEqual(validatePrice('0'.repeat(25) + '0.01'), { ok: true, value: 1n });
+  });
+
+  test('fr7_price_0000_05_is_ok_5_cents', () => {
+    assert.deepEqual(validatePrice('0000.05'), { ok: true, value: 5n });
+  });
+
+  test('fr9_nbsp_wrapped_quantity_is_accepted_because_trim_defines_whitespace', () => {
+    assert.deepEqual(validateQuantity(' 100 '), { ok: true, value: 100n });
+  });
+
+  test('fr7_nbsp_wrapped_price_is_accepted_because_trim_defines_whitespace', () => {
+    assert.deepEqual(validatePrice(' 1.50 '), { ok: true, value: 150n });
+  });
+
+  test('fr8_100000_nines_price_gives_msg4', () => {
+    assert.deepEqual(validatePrice('9'.repeat(LONG)), {
+      ok: false,
+      message: constants.PRICE_TOO_LARGE_MESSAGE,
+    });
+  });
+
+  test('fr10_100000_nines_quantity_gives_msg6', () => {
+    assert.deepEqual(validateQuantity('9'.repeat(LONG)), {
+      ok: false,
+      message: constants.QUANTITY_TOO_LARGE_MESSAGE,
+    });
+  });
+
+  test('fr7_full_width_digits_price_gives_msg3', () => {
+    assert.deepEqual(validatePrice('１００'), {
+      ok: false,
+      message: constants.INVALID_PRICE_MESSAGE,
+    });
+  });
+
+  test('fr9_full_width_digits_quantity_gives_msg5', () => {
+    assert.deepEqual(validateQuantity('１００'), {
+      ok: false,
+      message: constants.INVALID_QUANTITY_MESSAGE,
+    });
+  });
+
+  test('fr7_arabic_indic_digits_price_gives_msg3', () => {
+    assert.deepEqual(validatePrice('١٢٣'), {
+      ok: false,
+      message: constants.INVALID_PRICE_MESSAGE,
+    });
+  });
+
+  test('fr9_arabic_indic_digits_quantity_gives_msg5', () => {
+    assert.deepEqual(validateQuantity('١٢٣'), {
+      ok: false,
+      message: constants.INVALID_QUANTITY_MESSAGE,
+    });
+  });
+
+  test('fr8_20_digit_price_gives_msg4', () => {
+    assert.deepEqual(validatePrice('9'.repeat(20)), {
+      ok: false,
+      message: constants.PRICE_TOO_LARGE_MESSAGE,
+    });
+  });
+
+  test('fr10_20_digit_quantity_gives_msg6', () => {
+    assert.deepEqual(validateQuantity('9'.repeat(20)), {
+      ok: false,
+      message: constants.QUANTITY_TOO_LARGE_MESSAGE,
+    });
+  });
+
+  test('fr17_validate_price_with_a_number_throws_type_error', () => {
+    assert.throws(() => validatePrice(5), TypeError);
+  });
+
+  test('fr17_validate_quantity_with_null_throws_type_error', () => {
+    assert.throws(() => validateQuantity(null), TypeError);
+  });
+});
+
 describe('result shape (architecture section 6)', () => {
   test('fr7_valid_price_result_has_only_ok_and_value', () => {
     assert.deepEqual(Object.keys(validatePrice('1')).sort(), ['ok', 'value']);
