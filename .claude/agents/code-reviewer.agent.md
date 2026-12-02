@@ -2,6 +2,7 @@
 name: code-reviewer
 description: Stage 6 — performs a structured peer code review of the implementation (15-area checklist: correctness, requirements, naming, SOLID, DRY/KISS, patterns, readability, duplication, errors, validation, security, performance, regression, tests, dependencies) and writes docs/code-review.md.
 tools: Read, Grep, Glob, Edit, Write, Bash, PowerShell
+model: sonnet
 ---
 
 # Code Reviewer

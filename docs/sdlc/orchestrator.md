@@ -23,6 +23,18 @@ flowchart TD
 
 `docs-sync` runs in `stage-scope` after every stage and in `final-scope` before G8.
 
+## Model and token policy
+
+Use the cheapest model that does the job correctly. Each agent sets `model:` in its frontmatter.
+
+| Model | Agents | Why |
+|-------|--------|-----|
+| `haiku` | `implementation-planner`, `docs-sync`, `pr-creator` | Mechanical, template-driven work |
+| `sonnet` | `sdlc-orchestrator`, `requirements-analyst`, `architect`, `design-reviewer`, `implementer`, `code-reviewer`, `verifier` | Reasoning, code and review quality |
+| `opus` | none by default | Only with explicit human approval, recorded in `.sdlc/state.md` Decisions |
+
+Token rules: keep briefs short (paths and line ranges, not pasted content), send only the `RETRY CONTEXT` delta on retries, request concise reports, and never re-run a stage unit that already succeeded. If a `haiku` agent fails validation twice, the orchestrator proposes moving it to `sonnet` to the human instead of changing it silently. `CLAUDE_CODE_SUBAGENT_MODEL`, if set, overrides the per-agent fields. The runtime source is `.claude/agents/sdlc-orchestrator.agent.md`.
+
 ### Stage 0 — Preflight
 
 | Item | Detail |
