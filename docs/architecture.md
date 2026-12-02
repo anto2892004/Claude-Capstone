@@ -10,7 +10,7 @@ Top drivers:
 
 | Driver | Why it shapes the design |
 |--------|--------------------------|
-| FR-11 (exact 2-decimal money, largest total `98,999,999,000.01`) | Chooses the arithmetic approach (section 2, row 2). |
+| FR-11 (exact 2-decimal money, largest total `99,998,999,000.01`) | Chooses the arithmetic approach (section 2, row 2). |
 | FR-5 to FR-10, FR-13, FR-17 (strict text rules, six exact messages, one message per invalid field) | Validation is a pure, table-testable module with one owner for texts and limits. |
 | FR-12, FR-14, FR-15, FR-16 (click-only, replace total, clear stale messages) | A thin controller that clears, evaluates, then renders in one synchronous handler. |
 | NFR-7, NFR-8 (no markup from input, no network, no storage) | `textContent` only, no forbidden APIs, restrictive CSP, enforced by a source-guard test. |
@@ -33,16 +33,16 @@ Top drivers:
 
 ### 2.1 Arithmetic analysis (row 2)
 
-Largest valid operands: price `999999.99` (99,999,999 cents), quantity `99999`. Largest total: 99,999,999 x 99,999 = 9,899,999,900,001 cents = `98,999,999,000.01`.
+Largest valid operands: price `999999.99` (99,999,999 cents), quantity `99999`. Largest total: 99,999,999 x 99,999 = 9,999,899,900,001 cents = `99,998,999,000.01`.
 
 | Option | Exact at the maximum? | Cost / risk |
 |--------|----------------------|-------------|
 | (A) `Number` floats + `toFixed(2)` | The raw product is not exact: `0.1 * 3` is `0.30000000000000004`. After `toFixed(2)` the result is correct at the maximum, but only by an error-bound argument: the spacing of doubles near 9.9e10 is 2^-16 (about 1.5e-5), the operand rounding adds a similar amount, and the true value is a multiple of 0.01, so the error (under 3e-5) is far below the 0.005 needed to flip a rounding. That is a proof about today's limits, not exactness by construction, and FR-11 says "no floating-point rounding artefacts". Parsing `99999999999999999999` also loses precision (it only works because the result is still above the limit). | Smallest code, but correctness depends on a rounding step and on the limits staying small. Rejected. |
-| (B) Integer cents in `Number` | Exact. 9,899,999,900,001 is below 2^53 - 1 (9,007,199,254,740,991) by a factor of about 900. | Exactness depends on the validators always running first and on the limits never growing past about 9e15 cents. Over-limit inputs such as a 20-digit price must be detected from the digit string before conversion. Acceptable, but the safety margin is an unwritten invariant. |
+| (B) Integer cents in `Number` | Exact. 9,999,899,900,001 is below 2^53 - 1 (9,007,199,254,740,991) by a factor of about 900. | Exactness depends on the validators always running first and on the limits never growing past about 9e15 cents. Over-limit inputs such as a 20-digit price must be detected from the digit string before conversion. Acceptable, but the safety margin is an unwritten invariant. |
 | (C) Integer cents in `BigInt` | Exact by construction for any operand size. Digit strings of any length convert without loss, so FR-8 and FR-10 comparisons are exact. | `BigInt` needs Chrome 67, Firefox 68, Safari 14, Chrome Android 67, all older than any browser in the NFR-9 minimum matrix (one Chromium browser, Firefox, Safari if available). `BigInt` values are not JSON-serialisable (nothing is serialised). A guard is still needed for absurdly long pasted text (section 7). **Chosen.** |
 | (D) Decimal-string long multiplication | Exact. | About 40 lines of hand-written digit arithmetic that must itself be tested for carries. More code than (C) for the same result. Rejected (KISS). |
 
-Decision: (C). The money type is "integer count of cents as `BigInt`". Strings are converted to cents once (in `input-validator.js`) and back to text once (in `money-formatter.js`). No floating-point value exists anywhere in the pipeline. Tests assert the maximum (`98,999,999,000.01`), `0.10 x 3`, `19.99 x 3` and `0.01 x 1`, which a float implementation without rounding would fail.
+Decision: (C). The money type is "integer count of cents as `BigInt`". Strings are converted to cents once (in `input-validator.js`) and back to text once (in `money-formatter.js`). No floating-point value exists anywhere in the pipeline. Tests assert the maximum (`99,998,999,000.01`), `0.10 x 3`, `19.99 x 3` and `0.01 x 1`, which a float implementation without rounding would fail.
 
 ## 3. Component Diagram
 
@@ -169,7 +169,7 @@ No persisted data and no file formats. In-memory shapes only.
 | `Quantity` | `bigint` from the digit string. | Valid range `1n` to `MAX_QUANTITY` (`99999n`). `0` and `00` give MSG-5. |
 | `ValidationResult` | `{ ok: true, value: bigint }` or `{ ok: false, message: string }` | `message` is always one of the six constants. |
 | `BillResult` | `{ ok: true, totalText: string }` or `{ ok: false, errors: { price: string or null, quantity: string or null } }` | At least one error is non-null when `ok` is false. |
-| Total text | `formatCents` output: integer part grouped by commas, `.`, exactly two fraction digits. | NFR-5. Examples: `300.00`, `0.01`, `98,999,999,000.01`. |
+| Total text | `formatCents` output: integer part grouped by commas, `.`, exactly two fraction digits. | NFR-5. Examples: `300.00`, `0.01`, `99,998,999,000.01`. |
 | Element ids (owned by `index.html`, listed once in `app.js` as `ELEMENT_IDS`) | `price-input`, `quantity-input`, `calculate-button`, `price-error`, `quantity-error`, `total-value` | A Node test checks that every id in `ELEMENT_IDS` exists in `index.html`. |
 | Test fixtures | `tests/fixtures/validation-cases.json` (input text, expected message or cents) and `tests/fixtures/hostile-inputs.json` (markup and script strings). Plain data, no secrets. | Tests read them with `node:fs`, so no JSON import attributes are needed on Node 20. |
 
@@ -230,7 +230,7 @@ Test names include the requirement id (for example `fr7_negative_price_returns_m
 | Test file | Level | What it checks | Requirements |
 |-----------|-------|----------------|--------------|
 | `tests/input-validator.test.js` | Unit, table-driven from `validation-cases.json` | Every example in FR-5 to FR-10 and FR-17: empty, spaces only, `0`, `0.00`, `-5`, `abc`, `1e3`, `1,5`, `+5`, `.5`, `5.`, `5.123`, `1 000`, `-0`, `2.5`, `2.0`, `00`, `007`, `007.50`; boundaries `0.01`, `999999.99`, `1000000`, `1`, `99999`, `100000`, 20-digit values, very long digit strings (100,000 characters), non-ASCII digits. Pre-check and whitespace cases (DR-10): quantity `0000000000000000000000001` is valid and equals 1; quantity `0000` gives MSG-5; price `000.00` gives MSG-3; 100,000 zeros followed by `1` is valid for quantity and equals 1; 25 zeros followed by `0.01` is a valid price; price `0000.05` is valid (5 cents); valid input wrapped in NBSP (` 100 `) is accepted because `trim()` defines whitespace. Exact message identity, not just "has message". | FR-5, FR-6, FR-7, FR-8, FR-9, FR-10, FR-17, NFR-6 |
-| `tests/money-formatter.test.js` | Unit | `0n` to `0.00`, `1n` to `0.01`, `30000n` to `300.00`, `123456789n` to `1,234,567.89`, `9899999900001n` to `98,999,999,000.01`; non-bigint or negative throws. | FR-11, NFR-5 |
+| `tests/money-formatter.test.js` | Unit | `0n` to `0.00`, `1n` to `0.01`, `30000n` to `300.00`, `123456789n` to `1,234,567.89`, `9999899900001n` to `99,998,999,000.01`; non-bigint or negative throws. | FR-11, NFR-5 |
 | `tests/bill-calculator.test.js` | Unit | FR-11 examples (`100 x 3`, `19.99 x 3 = 59.97`, `0.10 x 3 = 0.30`, `999999.99 x 99999`, `0.01 x 1`, `007.50 x 2`); both-invalid returns two errors; one-invalid returns one error and no total; no total on any failure; results independent between calls. | FR-4, FR-11, FR-13, FR-14, NFR-5 |
 | `tests/bill-form-controller.test.js` | Unit with fake elements | Click handler: success shows `300.00`; a failure removes an earlier total; messages cleared before each evaluation and not duplicated on repeat clicks; changing a field without a click leaves the total; recalculation replaces the total (S-6); field text never cleared; `aria-invalid` set and removed; only `textContent`, `setAttribute`, `removeAttribute`, `value`, `addEventListener` are used (each fake is wrapped in a `Proxy` that throws on any get or set of a member outside those five, so an undeclared read such as `element.id` or `element.classList` fails too, and writes such as `innerHTML` fail); the DOM is updated in the same synchronous call as the click (no `await`), which is the automated proxy for FR-12 and NFR-2; hostile strings from `hostile-inputs.json` never appear in any element's text (NFR-7); alternating hostile and valid inputs on one controller always recovers (NFR-6). | FR-4, FR-12 to FR-16, NFR-2 (proxy), NFR-3, NFR-6, NFR-7 |
 | `tests/app.test.js` | Integration with fake `document` | `startApp` with a fake `document` whose ids are parsed from `index.html` initialises, wires exactly one click listener, and throws a clear error when an id is absent. Walks S-1 to S-6 end to end through the real modules and fake elements (S-1 `100 x 3`, S-2 empty price, S-3 empty quantity, S-4a, S-4b, S-5, S-6). | FR-1 to FR-4, S-1 to S-6, NFR-6 |
@@ -401,3 +401,4 @@ This section is the single source of coverage (DR-7); section 4 has no coverage 
 | 2 | 2026-12-01 | Status text only: open questions Q-1 and Q-4 marked confirmed after human approval at G3; no design change. | Human gate G3 |
 | 2 | 2026-12-01 | Wording only: removed stale 'latest 2 versions' window references after requirements v2 NFR-9 amendment; no design change | docs-sync post-G3 |
 | 2 | 2026-12-02 | Wording only: NFR-1 added to the manual verification record lists; no design change | DR-17, human gate G4 |
+| 2 | 2026-12-02 | Arithmetic correction only: maximum total corrected from 98,999,999,000.01 (9,899,999,900,001 cents) to 99,998,999,000.01 (9,999,899,900,001 cents); no design change | Implementation finding, P1 |

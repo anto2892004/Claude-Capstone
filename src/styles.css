@@ -1,0 +1,63 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 1rem;
+  font-family: system-ui, sans-serif;
+  line-height: 1.4;
+}
+
+.bill {
+  max-width: 28rem;
+  margin: 0 auto;
+}
+
+.field,
+.result {
+  margin-bottom: 1rem;
+}
+
+label {
+  display: block;
+  margin-bottom: 0.25rem;
+  font-weight: 600;
+}
+
+input {
+  width: 100%;
+  min-height: 2.75rem;
+  padding: 0.5rem;
+  font: inherit;
+}
+
+input[aria-invalid="true"] {
+  border: 2px solid #b00020;
+}
+
+button {
+  min-height: 44px;
+  min-width: 44px;
+  padding: 0.5rem 1rem;
+  font: inherit;
+  cursor: pointer;
+}
+
+.message,
+.total {
+  overflow-wrap: anywhere;
+}
+
+.message {
+  margin: 0.25rem 0 0;
+  color: #b00020;
+}
+
+.total {
+  display: block;
+  font-size: 1.5rem;
+  font-weight: 700;
+}

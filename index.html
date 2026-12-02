@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Calculate Total Bill</title>
+  <link rel="stylesheet" href="src/styles.css">
+  <script type="module" src="src/main.js"></script>
+</head>
+<body>
+  <main class="bill">
+    <h1>Calculate Total Bill</h1>
+
+    <div class="field">
+      <label for="price-input">Item price</label>
+      <input type="text" inputmode="decimal" id="price-input" aria-describedby="price-error">
+      <p id="price-error" class="message" aria-live="polite"></p>
+    </div>
+
+    <div class="field">
+      <label for="quantity-input">Item quantity</label>
+      <input type="text" inputmode="numeric" id="quantity-input" aria-describedby="quantity-error">
+      <p id="quantity-error" class="message" aria-live="polite"></p>
+    </div>
+
+    <button type="button" id="calculate-button">Calculate Total</button>
+
+    <div class="result">
+      <label for="total-value">Total</label>
+      <output id="total-value" class="total" aria-live="polite"></output>
+    </div>
+  </main>
+</body>
+</html>
