@@ -2,6 +2,7 @@
 name: docs-sync
 description: Cross-cutting — keeps README, CHANGELOG, traceability matrix and all docs/*.md consistent with each other and with the code after every stage. Fixes mechanical drift, reports semantic conflicts.
 tools: Read, Grep, Glob, Edit, Write, Bash, PowerShell
+model: haiku
 ---
 
 # Docs Sync

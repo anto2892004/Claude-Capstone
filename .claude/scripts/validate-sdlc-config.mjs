@@ -28,6 +28,7 @@ for (const file of agentFiles) {
   check(`agent ${file} has frontmatter`, fm !== null);
   if (!fm) continue;
   for (const key of ["name", "description", "tools"]) check(`agent ${file} has ${key}`, Boolean(fm[key]));
+  check(`agent ${file} declares a cost-conscious model`, ["haiku", "sonnet"].includes(fm.model), fm.model ?? "missing");
   check(`agent ${file} name matches file`, fm.name === file.replace(".agent.md", ""), fm.name);
   agentNames.add(fm.name);
 }

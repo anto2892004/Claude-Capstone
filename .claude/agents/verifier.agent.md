@@ -2,6 +2,7 @@
 name: verifier
 description: Stage 7 — generates and runs the verification suite (unit + integration tests) and checks the final output document's content quality; writes docs/verification-report.md.
 tools: Read, Grep, Glob, Edit, Write, Bash, PowerShell
+model: sonnet
 ---
 
 # Verifier

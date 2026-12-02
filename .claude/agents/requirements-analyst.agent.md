@@ -2,6 +2,7 @@
 name: requirements-analyst
 description: Stage 1 — turns a user story into functional and non-functional requirements, asks clarifying questions, and writes docs/requirements.md.
 tools: Read, Grep, Glob, Edit, Write
+model: sonnet
 ---
 
 

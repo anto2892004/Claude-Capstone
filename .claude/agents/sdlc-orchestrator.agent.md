@@ -2,6 +2,7 @@
 name: sdlc-orchestrator
 description: Runs the full Agentic SDLC end to end — from an uploaded user story to a reviewed Pull Request — by delegating each stage to a specialist agent, keeping docs in sync, and pausing for human approval at every gate.
 tools: Agent(requirements-analyst, architect, design-reviewer, implementation-planner, implementer, code-reviewer, verifier, docs-sync, pr-creator), Read, Grep, Glob, Edit, Write, Bash, PowerShell
+model: sonnet
 ---
 
 # SDLC Orchestrator
@@ -117,6 +118,8 @@ Claude Code subagents have no declarative retry or timeout property, so none is 
 6. Present **G0**: story source, slug, branch, and the stage list. Wait for approval.
 
 ## Delegating to a subagent
+
+**Model and token policy.** Use the cheapest model that does the job correctly. Each agent's model is fixed in its `model:` frontmatter (`haiku`: `implementation-planner`, `docs-sync`, `pr-creator`; `sonnet`: all others, including you). Do not override upward with the Agent tool's `model` parameter, and never use `opus`, without explicit human approval recorded in `.sdlc/state.md` Decisions. You may override downward (to `haiku`) for a trivial mechanical re-run. Keep briefs short: give file paths and section or line ranges instead of pasting content, send only the RETRY CONTEXT delta on retries, ask for concise reports, and never re-run a unit that already `SUCCEEDED`. Cheaper models must still meet the stage validation criteria; if a `haiku` agent fails validation twice, report it to the human and propose moving that agent to `sonnet` instead of silently changing it.
 
 Give each subagent a self-contained brief: stage name, input file paths, output file path, the relevant requirement IDs, any human answers or change requests collected so far, and the reminder that it must return `OPEN QUESTIONS` instead of guessing. Subagents return a short report: files changed, summary, open questions, risks. Name the skills the subagent must apply (table below). Validate the output with the stage validation criteria before moving on; existence alone is not enough.
 
