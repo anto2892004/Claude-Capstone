@@ -1,7 +1,7 @@
 # SDLC State
 Story: Calculate Total Bill (user-story/user-story.txt)
 Slug: calculate-total-bill   Branch: feature/calculate-total-bill
-Current stage: 5 Implementation (group P0)   Status: IN_PROGRESS
+Current stage: 5 Implementation (group P1)   Status: IN_PROGRESS
 
 ## Stages
 | Stage | Status | Approved at | Commit |
@@ -10,8 +10,8 @@ Current stage: 5 Implementation (group P0)   Status: IN_PROGRESS
 | 1 Requirements | APPROVED (G1) | 2026-12-01 | 0891bbe |
 | 2 Architecture | APPROVED (G2) | 2026-12-01 | f4da3cd |
 | 3 Design review | APPROVED (G3) | 2026-12-01 | 42c3914 |
-| 4 Planning | APPROVED (G4) | 2026-12-02 | see git log |
-| 5 Implementation P0 | IN_PROGRESS | - | - |
+| 4 Planning | APPROVED (G4) | 2026-12-02 | 3535901 |
+| 5 Implementation P0 (T-01..T-07) | APPROVED (G5-P0) | 2026-12-02 | see git log |
 
 ## Retry counters
 | Stage unit | Attempts used (max 2) | Status | Last failure reason |
@@ -31,7 +31,8 @@ Current stage: 5 Implementation (group P0)   Status: IN_PROGRESS
 | 4 Planning (correction of section 7) | 1 | SUCCEEDED | - |
 | docs-sync (stage 4, two runs) | 1 each | SUCCEEDED | - |
 | 4 architecture NFR-1 wording (DR-17) | 1 | SUCCEEDED | - |
-| 5 P0 tasks T-01..T-07 | 0 | IN_PROGRESS | - |
+| 5 P0 tasks T-01..T-07 | 1 | SUCCEEDED | - |
+| docs-sync (stage 5, P0) | 1 | SUCCEEDED | - |
 
 ## Decisions (human answers)
 - [0 Preflight] Run `git init`? -> Yes
@@ -48,6 +49,7 @@ Current stage: 5 Implementation (group P0)   Status: IN_PROGRESS
 
 ## Docs-sync log
 - [0 Preflight] not applicable (no artifacts yet)
+- [5 P0] traceability.md v6 (Code/Test cells for existing files only); 0 unresolved. Plan notes for owner: T-02 Blocked? column still says Yes though Done; T-05/T-07 Code file(s) column names a folder, not the file.
 - [4 Planning] traceability.md rebuilt twice (v5); plan section 7 corrected by planner for NFR-1/6/8/10 (verified 0 mismatches). 1 semantic item for human: NFR-1 manual record (DR-17): plan includes NFR-1 in docs/manual-verification.md while architecture 9.2/R-1/12 list only NFR-2,3,4,8,9.
 - [3 post-G3] 3 mechanical fixes (requirements/architecture/traceability version refs; NFR-9 row); stale wording corrected by owners. Remaining notes for planner: `npm start` named in requirements NFR-9 while architecture says no requirement depends on dev-server (confirm wording, any static host suffices); DR-17 (NFR-1 has a manual row in 9.2 but is not in the manual-record list); DR-14 constraint on dev-server exports; DR-15, DR-16, DR-18 test-helper notes.
 - [3 Design review] traceability.md rebuilt from architecture v2 (1 fix). 3 semantic items for human: DR-3 NFR-9 serving mode not in requirements; architecture 9.2 narrows NFR-9/A-7 browser list (H-2); manual NFR verification vs NFR-10 awareness. Formatting: unescaped `|` in `(js|css)` at design-review.md lines 26, 115, 121 (owner design-reviewer). DR-14..18 not yet applied to architecture.
