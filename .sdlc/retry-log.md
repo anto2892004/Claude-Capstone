@@ -20,3 +20,8 @@
 | 2026-12-01T15:18:28Z | docs-sync (stage 3) | 1 | PASS | - | report in required format; 1 fix (traceability.md rebuilt from architecture v2, 27 rows); 3 semantic items for human; 1 formatting item in design-review.md reported | - | SUCCEEDED |
 | 2026-12-01T15:19:45Z | 3 post-G3 follow-ups (requirements-analyst, architect, design-reviewer) | 1 | IN_PROGRESS | - | applying approved G3 decisions H-1..H-4; delegated in parallel | - | RETRYING |
 | 2026-12-01T15:21:52Z | 3 post-G3 follow-ups | 1 | PASS | - | requirements v2 (only NFR-9, A-7, OI-6, s7, log changed; 17 FR/10 NFR intact); architecture status text only, DR-14 recorded; design-review AD-5..8 human-decided, pipes escaped | - | SUCCEEDED |
+| 2026-12-01T15:26:18Z | 4 Planning | 1 | IN_PROGRESS | - | delegated to implementation-planner | - | RETRYING |
+| 2026-12-02T01:30:51Z | 4 Planning | 1 | PASS | - | 37 tasks (P0=7,P1=15,P2=8,P3=7) all Todo; all Depends-on resolve to earlier tasks, no cycle, no later-group dependency; every task has done-when; FR-1..17 and NFR-1..10 all in section 7; fences balanced; secret-pattern hit on line 42 is the leakage test's own pattern list, not a secret | - | SUCCEEDED |
+| 2026-12-02T01:30:51Z | docs-sync (stage 4) | 1 | IN_PROGRESS | - | delegated to docs-sync stage-scope 4 | - | RETRYING |
+| 2026-12-02T01:37:37Z | 4 Planning (correction) | 1 | PASS | - | planner corrected section 7 (NFR-1/6/8/10) after docs-sync findings; section 7 == Covers for all 27 requirements; counts unchanged | - | SUCCEEDED |
+| 2026-12-02T01:37:37Z | docs-sync (stage 4, re-run) | 1 | PASS | - | traceability.md v5 rebuilt from corrected plan; 27/27 rows match; 1 semantic item (DR-17 NFR-1 manual record) for human | - | SUCCEEDED |

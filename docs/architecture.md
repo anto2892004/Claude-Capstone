@@ -262,7 +262,7 @@ Record and owner (DR-1, resolves Q-4). The record is `docs/manual-verification.m
 | Not Found (to be filled by the human reviewer) | Not Found | Not Found | Not Found | Not Found | Not Found | Not Found |
 
 How the pipeline treats the record:
-- The verifier reports NFR-2, NFR-3, NFR-4, NFR-8 and NFR-9 as "Not verified in Node (manual)" in its "Not Verified / Limitations" section. It gives PASS only for the automated proxies named in the tables below.
+- The verifier reports NFR-1, NFR-2, NFR-3, NFR-4, NFR-8 and NFR-9 as "Not verified in Node (manual)" in its "Not Verified / Limitations" section. It gives PASS only for the automated proxies named in the tables below.
 - The PR body states that `docs/manual-verification.md` is attached or pending.
 - Minimum browser matrix (replaces "latest 2 versions of six families"): one Chromium browser (Chrome or Edge), Firefox, and Safari if available, plus DevTools emulation at 320, 768 and 1280 CSS px. Any browser or version not run (for example Edge when Chrome was run, older versions, Chrome on Android, Safari on iOS) is recorded as an accepted risk against NFR-9.
 - Mobile (DR-4): mobile browsers are checked by DevTools device emulation, plus a deployment to any static host that the human opens on a phone if one is available. Real-device checks are an accepted limitation. The dev server stays bound to `127.0.0.1` and has no `--host` flag, so it is not used from a phone.
@@ -326,7 +326,7 @@ Every FR and NFR in section 12 has at least one automated test or an explicit ma
 
 | ID | Risk | Impact | Mitigation / decision |
 |----|------|--------|-----------------------|
-| R-1 | Node-only tests cannot prove real layout, speed, browser behaviour, assistive-technology output, or real network and storage use (NFR-2, NFR-3, NFR-4, NFR-8, NFR-9). | A browser-specific defect could pass `npm test`. | Section 9.2 manual matrix is a required part of verification. It is recorded in `docs/manual-verification.md` by the human reviewer; the verifier reports these NFRs as "Not verified in Node (manual)" and the PR states the record is attached or pending (DR-1). Browsers outside the minimum matrix and real mobile devices are an accepted risk against NFR-9 (DR-1, DR-4). Static guards, CSP and structural tests reduce but do not remove the gap. Stated openly; not claimed as covered by Node. |
+| R-1 | Node-only tests cannot prove real layout, speed, browser behaviour, assistive-technology output, or real network and storage use (NFR-1, NFR-2, NFR-3, NFR-4, NFR-8, NFR-9). | A browser-specific defect could pass `npm test`. | Section 9.2 manual matrix is a required part of verification. It is recorded in `docs/manual-verification.md` by the human reviewer; the verifier reports these NFRs as "Not verified in Node (manual)" and the PR states the record is attached or pending (DR-1). Browsers outside the minimum matrix and real mobile devices are an accepted risk against NFR-9 (DR-1, DR-4). Static guards, CSP and structural tests reduce but do not remove the gap. Stated openly; not claimed as covered by Node. |
 | R-2 | Opening `index.html` by double-click (`file://`) fails in Chrome and Edge because module scripts are blocked, and behaves differently in Firefox and Safari. | Users who expect a standalone file see a blank, inert page. | `npm start` or any static host. README states this. `file://` unsupported, confirmed by the human at G3 (2026-12-01, Q-1). If double-click use is needed later, switch to option 6(c) (bundle into a classic script) at the cost of a build step. |
 | R-3 | Mobile keyboards in comma-decimal locales may offer only a comma, which is rejected with MSG-3 (A-4, OI-7). | Poor experience on Chrome Android and iOS in some locales; NFR-9 scenarios still pass with a period. | Accepted for this version; flagged for the product owner via OI-7. |
 | R-4 | `BigInt` is required. | Browsers older than the BigInt minimum versions will fail at load; the NFR-9 minimum matrix is well within them. | Within the stated browser policy (A-7). |
@@ -343,7 +343,7 @@ Open questions (non-blocking; defaults applied):
 | Q-1 | Must the page work by double-clicking `index.html` with no server? (DR-3, human question H-1.) | No. Served over `http(s)` via `npm start` or any static host; `file://` is not supported. Confirmed by the human at G3 (2026-12-01). This was a requirements gap: `docs/requirements.md` NFR-9 and section 7 did not mention how the page is served. Gap status: amendment to NFR-9 and section 7 made in requirements v2 ("served over http(s) by any static host or `npm start`; opening from disk is not supported"), owned by `requirements-analyst`; this document does not edit requirements. If the human later answers "double-click must work", switch to option 6(c) (classic-script bundle) and re-plan the tests. |
 | Q-2 | Should Enter inside a field trigger the calculation (requirements OI-3)? | No; no `<form>` element. |
 | Q-3 | Is a CSP meta tag acceptable if the page is later embedded in a host application with its own policy? | Yes; it is a stand-alone page. |
-| Q-4 | Where should the manual verification record for NFR-2, NFR-3, NFR-4, NFR-8 and NFR-9 live, who owns it, and which minimum browser set is acceptable? (DR-1, DR-4, human questions H-2, H-3.) | Confirmed by the human at G3 (2026-12-01); see section 9.2: `docs/manual-verification.md`, completed by the human reviewer; minimum matrix is one Chromium browser, Firefox and Safari if available, plus 320/768/1280 px DevTools emulation; mobile by DevTools emulation plus any static host; other browsers and real devices are an accepted risk against NFR-9. |
+| Q-4 | Where should the manual verification record for NFR-1, NFR-2, NFR-3, NFR-4, NFR-8 and NFR-9 live, who owns it, and which minimum browser set is acceptable? (DR-1, DR-4, human questions H-2, H-3.) | Confirmed by the human at G3 (2026-12-01); see section 9.2: `docs/manual-verification.md`, completed by the human reviewer; minimum matrix is one Chromium browser, Firefox and Safari if available, plus 320/768/1280 px DevTools emulation; mobile by DevTools emulation plus any static host; other browsers and real devices are an accepted risk against NFR-9. |
 
 ## 12. Requirement Coverage
 
@@ -377,7 +377,7 @@ Open questions (non-blocking; defaults applied):
 | NFR-9 | `main.js` and ES modules with `BigInt` (feature set within target browsers); `scripts/dev-server.js` is a developer convenience that only makes manual runs possible, and no requirement depends on it; verified manually (section 9.2) |
 | NFR-10 | `tests/` suite (offline, deterministic, zero dependencies), DOM-free modules |
 
-This section is the single source of coverage (DR-7); section 4 has no coverage column. No requirement is left without a component. NFR-2, NFR-3, NFR-4, NFR-8 and NFR-9 are designed for but only partly automatable; they are recorded in `docs/manual-verification.md` by the human reviewer and reported by the verifier as "Not verified in Node (manual)" (sections 9.2 and 11).
+This section is the single source of coverage (DR-7); section 4 has no coverage column. No requirement is left without a component. NFR-1, NFR-2, NFR-3, NFR-4, NFR-8 and NFR-9 are designed for but only partly automatable; they are recorded in `docs/manual-verification.md` by the human reviewer and reported by the verifier as "Not verified in Node (manual)" (sections 9.2 and 11).
 
 ## 13. Revision History
 
@@ -400,3 +400,4 @@ This section is the single source of coverage (DR-7); section 4 has no coverage 
 | 2 | 2026-12-01 | R-8 now marks a silent repeat announcement as an accepted risk. No design change. | DR-13 |
 | 2 | 2026-12-01 | Status text only: open questions Q-1 and Q-4 marked confirmed after human approval at G3; no design change. | Human gate G3 |
 | 2 | 2026-12-01 | Wording only: removed stale 'latest 2 versions' window references after requirements v2 NFR-9 amendment; no design change | docs-sync post-G3 |
+| 2 | 2026-12-02 | Wording only: NFR-1 added to the manual verification record lists; no design change | DR-17, human gate G4 |
