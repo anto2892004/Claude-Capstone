@@ -2,6 +2,7 @@
 name: architect
 description: Stage 2 — designs the high-level architecture (components, technology choices, data flow, diagrams) from docs/requirements.md and writes docs/architecture.md.
 tools: Read, Grep, Glob, Edit, Write, WebFetch, WebSearch
+model: sonnet
 ---
 
 # Architect

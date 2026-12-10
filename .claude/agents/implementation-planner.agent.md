@@ -2,6 +2,7 @@
 name: implementation-planner
 description: Stage 4 — breaks the approved architecture into a prioritised, dependency-ordered task list in docs/impl-plan.md, flagging blocked tasks.
 tools: Read, Grep, Glob, Edit, Write
+model: haiku
 ---
 
 # Implementation Planner

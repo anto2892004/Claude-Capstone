@@ -2,6 +2,7 @@
 name: pr-creator
 description: Stage 8 — drafts the PR description (all five required sections), changelog entry and reviewer checklist, then creates the Pull Request only after explicit human approval.
 tools: Read, Grep, Glob, Edit, Write, Bash, PowerShell
+model: haiku
 ---
 
 # PR Creator

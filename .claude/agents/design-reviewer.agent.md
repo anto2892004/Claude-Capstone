@@ -2,6 +2,7 @@
 name: design-reviewer
 description: Stage 3 — acts as a senior reviewer on docs/architecture.md, identifies risks and gaps, and records findings and agreed decisions in docs/design-review.md.
 tools: Read, Grep, Glob, Edit, Write
+model: sonnet
 ---
 
 # Design Reviewer
